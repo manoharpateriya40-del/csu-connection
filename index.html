@@ -1,215 +1,513 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSU Connection | Central Sanskrit University</title>
 <meta name="theme-color" content="#101b35">
-<title>CSU Connection | Student Community</title>
 <style>
-:root{
-  --navy:#101b35;--navy2:#19294d;--blue:#3159a8;--gold:#d7b66d;
-  --bg:#f4f6fa;--surface:#fff;--ink:#17233d;--muted:#748099;
-  --line:#e7ebf2;--soft:#edf2fb;--shadow:0 12px 34px rgba(20,35,68,.08)
-}
+:root{--navy:#101b35;--navy2:#19294b;--gold:#e6bd68;--bg:#f3f5fa;--white:#fff;--muted:#778198;--line:#e7eaf1;--red:#c74747}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.topbar{background:linear-gradient(120deg,var(--navy),#243b69);color:white;padding:18px 18px 25px;border-radius:0 0 26px 26px}
-.top-inner{max-width:1100px;margin:auto}
-.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{width:42px;height:42px;border:1px solid #d7b66d88;border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:17px;background:#ffffff0d}
-.brandname{font-weight:850;letter-spacing:.8px;font-size:17px}
-.brandtag{font-size:10px;letter-spacing:1.5px;color:#c9d2e6;margin-top:3px}
-.login-btn{border:1px solid #ffffff55;background:#ffffff12;color:white;padding:10px 14px;border-radius:12px;font-weight:700;font-size:12px}
-.hero{padding:32px 0 12px;max-width:700px}
-.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
-.hero h1{font-size:clamp(27px,5vw,40px);line-height:1.12;margin:10px 0 9px;letter-spacing:-1px}
-.hero p{margin:0;color:#d3dced;font-size:14px;line-height:1.6;max-width:560px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
-.primary{background:var(--gold);color:#18233b;border:0;border-radius:12px;padding:12px 17px;font-weight:800}
-.ghost{background:#ffffff12;color:white;border:1px solid #ffffff40;border-radius:12px;padding:11px 16px;font-weight:700}
-main{max-width:1100px;margin:0 auto;padding:20px 15px 100px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-2px}
-.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:13px}
-.stat strong{display:block;font-size:18px;color:var(--navy)}
-.stat span{font-size:10px;color:var(--muted);font-weight:650}
-.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.85fr);gap:18px;margin-top:22px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}
-.section-head h2{font-size:16px;margin:0;letter-spacing:-.2px}
-.section-head a{font-size:11px;color:var(--blue);font-weight:750;text-decoration:none}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 3px 15px rgba(20,35,68,.035)}
-.campuses{display:flex;gap:8px;overflow:auto;padding:2px 0 7px}
-.chip{white-space:nowrap;border:1px solid var(--line);background:white;color:#56627a;padding:9px 13px;border-radius:30px;font-size:11px;font-weight:700}
-.chip.active{background:var(--navy);color:white;border-color:var(--navy)}
-.feedtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.person{display:flex;align-items:center;gap:10px;min-width:0}
-.avatar{width:43px;height:43px;flex:none;border-radius:14px;background:linear-gradient(145deg,#e7edf9,#d7e1f5);display:grid;place-items:center;color:#29477f;font-weight:850}
-.person-name{font-size:13px;font-weight:800}
-.meta{font-size:10px;color:var(--muted);margin-top:3px}
-.tag{font-size:9px;color:#8a6a2f;background:#f8f1e2;padding:6px 9px;border-radius:20px;font-weight:800;white-space:nowrap}
-.post-copy{font-size:13px;line-height:1.65;color:#45516a;margin:14px 0}
-.post-art{height:150px;border-radius:14px;background:linear-gradient(135deg,#e8eef9,#f6eddb);display:flex;align-items:center;justify-content:center;text-align:center;color:#52668d;font-size:12px;font-weight:700}
-.post-actions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:13px}
-.action{flex:1;background:#f4f6fa;border:0;border-radius:10px;padding:9px 5px;color:#5c6880;font-size:11px;font-weight:750}
-.action:hover{background:#eaf0fb;color:var(--blue)}
-.compose textarea{min-height:90px;border:1px solid var(--line);border-radius:13px;padding:13px;resize:vertical;width:100%;outline:none}
-.compose textarea:focus,input:focus,select:focus{border-color:#8ba5dc;box-shadow:0 0 0 3px #3159a815}
-.compose-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
-.hint{font-size:10px;color:var(--muted)}
-.student-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.student{background:white;border:1px solid var(--line);border-radius:16px;padding:13px}
-.student .avatar{width:48px;height:48px;margin-bottom:10px}
-.student h3{font-size:12px;margin:0 0 4px}
-.student p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}
-.connect{width:100%;margin-top:11px;border:1px solid #dce4f4;background:#f0f4fc;color:#31549a;padding:9px;border-radius:10px;font-size:10px;font-weight:800}
-.side-note{background:linear-gradient(145deg,#172747,#263d6c);color:white;border-radius:18px;padding:17px;margin-bottom:13px}
-.side-note h3{margin:0 0 7px;font-size:14px}
-.side-note p{margin:0;color:#d2dced;font-size:11px;line-height:1.6}
-.side-note .goldline{height:2px;width:35px;background:var(--gold);margin:12px 0}
-.quicklinks{display:grid;gap:8px}
-.quicklink{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px;color:#43516c;font-size:11px;font-weight:750;background:white}
-.quickicon{width:28px;height:28px;border-radius:9px;background:#eef2fa;display:grid;place-items:center;color:#3159a8}
-.notice{font-size:10px;color:var(--muted);line-height:1.55;margin:15px 2px}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
-.bottomnav button{background:transparent;border:0;color:#778198;font-size:10px;font-weight:700;padding:5px 9px}
-.bottomnav button span{display:block;font-size:18px;margin-bottom:2px}
-.bottomnav button.active{color:#3159a8}
-.modal{display:none;position:fixed;inset:0;background:#0c1730aa;z-index:10;padding:16px;align-items:center;justify-content:center}
-.modalbox{background:white;border-radius:20px;padding:20px;width:min(100%,430px);max-height:88vh;overflow:auto;box-shadow:var(--shadow)}
-.modalbox h2{margin:0 0 5px;font-size:19px}
-.modalbox .sub{font-size:11px;color:var(--muted);margin:0 0 16px}
-.field{margin:11px 0}
-.field label{display:block;font-size:10px;font-weight:800;margin-bottom:6px;color:#4c5870}
-.field input,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink)}
-.modal-actions{display:flex;gap:8px;margin-top:16px}
-.modal-actions button{flex:1}
-.closebtn{background:#eef1f7;color:#46536d;border:0;border-radius:11px;padding:11px;font-weight:750}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.side-note{margin:0}.quicklinks{align-content:start}.hero{padding-top:27px}}
-@media(max-width:420px){.brandname{font-size:14px}.login-btn{padding:9px 10px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:16px}.student-grid{gap:8px}.student{padding:11px}}
+body{margin:0;background:var(--bg);font-family:Arial, sans-serif;color:#202b40}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}
+.brand h1{font-size:20px;margin:0}
+.brand p{font-size:11px;margin:4px 0 0;color:#d5dced}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--gold);color:var(--navy)}
+.secondary{background:#edf0f7;color:var(--navy)}
+.danger{background:#fff0f0;color:var(--red)}
+header button{background:var(--gold);color:var(--navy)}
+main{max-width:1100px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px}
+.panel,.post,.sidebox{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px #17213a08}
+.hero{background:linear-gradient(120deg,#172747,#263d68);color:white;border-radius:18px;padding:25px;margin-bottom:18px}
+.hero h2{margin:0 0 8px;font-size:25px}
+.hero p{color:#d8e0ef;line-height:1.5;margin:0}
+.section-title{font-size:17px;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce1eb;border-radius:10px;font:inherit;background:#fff;color:#202b40}
+textarea{resize:vertical;min-height:85px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.hidden{display:none!important}
+.post-head{display:flex;gap:11px;align-items:center}
+.avatar{width:43px;height:43px;flex:0 0 43px;border-radius:50%;object-fit:cover;background:#e9edf5}
+.post-name{font-weight:700}
+.post-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.post-text{line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+.post-image{width:100%;max-height:420px;object-fit:contain;background:#f5f6f9;border-radius:12px}
+.post-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.campus-tag{display:inline-block;background:#f1f3f8;color:#344362;border-radius:20px;padding:5px 9px;font-size:11px;margin-top:8px}
+.profile-card{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.profile-card:last-child{border:0}
+.profile-card img{width:45px;height:45px;border-radius:50%;object-fit:cover}
+.profile-card strong{font-size:14px}
+.profile-card p{font-size:12px;color:var(--muted);margin:4px 0}
+.status{font-size:12px;color:#53627e;margin-top:5px}
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+#message{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172747;color:white;padding:12px 18px;border-radius:12px;z-index:20;display:none;max-width:90%;font-size:13px}
+@media(max-width:800px){main{grid-template-columns:1fr}.sidebar{order:2}header{padding:16px}.hero h2{font-size:22px}}
 </style>
 </head>
 <body>
-<header class="topbar">
- <div class="top-inner">
-  <div class="brandrow">
-   <div class="brand"><div class="logo">CU</div><div><div class="brandname">CSU CONNECTION</div><div class="brandtag">CENTRAL SANSKRIT UNIVERSITY</div></div></div>
-   <button class="login-btn" onclick="showLoginInfo()">Sign in</button>
+
+<header>
+  <div class="brand">
+    <div class="logo">CSU</div>
+    <div>
+      <h1>CSU Connection</h1>
+      <p>Central Sanskrit University Community</p>
+    </div>
   </div>
-  <section class="hero">
-   <div class="eyebrow">One University · One Community</div>
-   <h1>Your Campus.<br>Your People. Your Community.</h1>
-   <p>Connect with students across Central Sanskrit University. Discover campus communities, share ideas and build meaningful academic connections.</p>
-   <div class="hero-actions"><button class="primary" onclick="openProfile()">Create your profile&nbsp; →</button><button class="ghost" onclick="document.getElementById('students').scrollIntoView()">Explore students</button></div>
-  </section>
- </div>
+  <div class="row" style="flex:0 0 auto">
+    <span id="userLabel" class="small" style="color:#fff"></span>
+    <button id="loginBtn">Google Login</button>
+  </div>
 </header>
+
 <main>
- <section class="stats">
-  <div class="stat"><strong>One</strong><span>Connected CSU community</span></div>
-  <div class="stat"><strong>All</strong><span>Participating campuses</span></div>
-  <div class="stat"><strong>You</strong><span>Your student network</span></div>
- </section>
- <div class="layout">
-  <section>
-   <div class="section-head"><h2>Campus communities</h2><a href="#campuses">Explore all →</a></div>
-   <div class="campuses" id="campuses">
-    <button class="chip active" onclick="selectCampus(this)">All CSU</button><button class="chip" onclick="selectCampus(this)">Bhopal</button><button class="chip" onclick="selectCampus(this)">Delhi</button><button class="chip" onclick="selectCampus(this)">Jaipur</button><button class="chip" onclick="selectCampus(this)">Lucknow</button><button class="chip" onclick="selectCampus(this)">Other campuses</button>
-   </div>
-   <div class="section-head"><h2>Community feed</h2><a href="#create-post">Latest updates</a></div>
-   <article class="card">
-    <div class="feedtop"><div class="person"><div class="avatar">CSU</div><div><div class="person-name">CSU Community</div><div class="meta">Bhopal Campus · Welcome post</div></div></div><span class="tag">WELCOME</span></div>
-    <p class="post-copy">Welcome to CSU Connection — a shared space for students of Central Sanskrit University. Introduce yourself, exchange knowledge, celebrate achievements and stay connected with campus life.</p>
-    <div class="post-art">A COMMUNITY THAT CONNECTS<br>LEARNING · CULTURE · FRIENDSHIP</div>
-    <div class="post-actions"><button class="action" onclick="likePost(this)">♡ &nbsp; Like</button><button class="action" onclick="commentInfo()">▢ &nbsp; Comment</button><button class="action" onclick="shareInfo()">↗ &nbsp; Share</button></div>
-   </article>
-   <div class="section-head" id="create-post"><h2>Share with your community</h2><span class="meta">Create a post</span></div>
-   <div class="card compose">
-    <textarea id="postText" placeholder="What would you like to share with CSU students?"></textarea>
-    <div class="compose-foot"><span class="hint">Be respectful. Share something meaningful.</span><button class="primary" onclick="publish()">Publish post</button></div>
-   </div>
-   <div class="section-head" id="students"><h2>Discover students</h2><a href="#students">View directory →</a></div>
-   <div class="student-grid">
-    <div class="student"><div class="avatar">S</div><h3>Student profile</h3><p>Bhopal · Shastri<br>Sanskrit Studies</p><button class="connect" onclick="connectInfo()">＋ Connect</button></div>
-    <div class="student"><div class="avatar">A</div><h3>Student profile</h3><p>Delhi · Acharya<br>Literature</p><button class="connect" onclick="connectInfo()">＋ Connect</button></div>
-   </div>
-   <p class="notice">Preview version: student cards and sample posts are illustrative. Sign-in, profile saving, real posts, connections, messaging and uploads are not active yet. They will be connected and tested in later steps.</p>
-  </section>
-  <aside class="sidebar">
-   <div class="side-note"><div class="eyebrow">Welcome to CSU</div><h3>Knowledge grows when we connect.</h3><div class="goldline"></div><p>Meet fellow learners, exchange academic resources and take part in a university-wide student community.</p></div>
-   <div class="card"><div class="section-head" style="margin:0 0 12px"><h2>Quick access</h2></div><div class="quicklinks">
-    <div class="quicklink"><span class="quickicon">⌕</span>Find students</div>
-    <div class="quicklink"><span class="quickicon">▤</span>Campus updates</div>
-    <div class="quicklink"><span class="quickicon">▧</span>Study resources</div>
-    <div class="quicklink"><span class="quickicon">♧</span>My connections</div>
-   </div></div>
-  </aside>
- </div>
+<section>
+  <div class="hero">
+    <h2>Welcome to CSU Connection</h2>
+    <p>अपने कैंपस के विद्यार्थियों से जुड़ें, विचार साझा करें और पूरी CSU community की पोस्ट देखें।</p>
+  </div>
+
+  <div id="profileNotice" class="panel">
+    <h3 class="section-title">अपनी विद्यार्थी प्रोफाइल बनाएँ</h3>
+    <p class="small">पोस्ट करने के लिए पहले Google Login करके अपनी प्रोफाइल पूरी करें।</p>
+    <button class="primary" id="createProfileBtn">प्रोफाइल बनाएँ</button>
+  </div>
+
+  <div id="composer" class="panel hidden">
+    <h3 class="section-title">अपनी पोस्ट साझा करें</h3>
+    <textarea id="postText" maxlength="2000" placeholder="आप क्या साझा करना चाहते हैं?"></textarea>
+    <label>फोटो (वैकल्पिक, अधिकतम 5 MB)</label>
+    <input type="file" id="postPhoto" accept="image/*">
+    <p class="small">आपकी पोस्ट सभी कैंपस के विज़िटर देख सकेंगे।</p>
+    <button class="primary" id="publishBtn">पोस्ट प्रकाशित करें</button>
+  </div>
+
+  <div class="panel">
+    <h3 class="section-title">Community Feed</h3>
+    <p class="small">सभी कैंपस की नई पोस्ट यहाँ एक साथ दिखाई देंगी।</p>
+    <div id="feed"><div class="empty">पोस्ट लोड हो रही हैं...</div></div>
+  </div>
+</section>
+
+<aside class="sidebar">
+  <div class="sidebox">
+    <h3 class="section-title">मेरी प्रोफाइल</h3>
+    <div id="myProfile"><p class="small">प्रोफाइल देखने के लिए Google Login करें।</p></div>
+    <button class="secondary hidden" id="editProfileBtn" style="width:100%;margin-top:12px">प्रोफाइल एडिट करें</button>
+  </div>
+
+  <div class="sidebox">
+    <h3 class="section-title">Campus Community</h3>
+    <p class="small">CSU के अलग-अलग कैंपस के विद्यार्थियों की सार्वजनिक प्रोफाइल।</p>
+    <div id="directory"><div class="empty">प्रोफाइल लोड हो रही हैं...</div></div>
+  </div>
+
+  <div class="sidebox">
+    <h3 class="section-title">Community नियम</h3>
+    <p class="small">सम्मानजनक भाषा का प्रयोग करें। निजी फोन नंबर, पता या संवेदनशील जानकारी सार्वजनिक पोस्ट में साझा न करें।</p>
+  </div>
+</aside>
 </main>
-<nav class="bottomnav"><button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Home</button><button onclick="document.getElementById('students').scrollIntoView({behavior:'smooth'})"><span>⌕</span>Explore</button><button onclick="document.getElementById('create-post').scrollIntoView({behavior:'smooth'})"><span>＋</span>Create</button><button onclick="connectInfo()"><span>♧</span>Network</button><button onclick="openProfile()"><span>◉</span>Profile</button></nav>
-<div class="modal" id="profileModal"><div class="modalbox">
- <h2>Create your CSU profile</h2><p class="sub">Introduce yourself to the CSU student community.</p>
- <div class="field"><label>FULL NAME</label><input placeholder="Enter your full name"></div>
- <div class="field"><label>CAMPUS</label><select><option value="">Select campus</option><option>Bhopal</option><option>Delhi</option><option>Jaipur</option><option>Lucknow</option><option>Other CSU campus</option></select></div>
- <div class="field"><label>COURSE / YEAR</label><input placeholder="e.g. Shastri, 3rd Year"></div>
- <div class="field"><label>SUBJECT</label><input placeholder="e.g. Sanskrit Vyakaran"></div>
- <div class="field"><label>HOBBIES (OPTIONAL)</label><input placeholder="Reading, music, sports..."></div>
- <div class="modal-actions"><button class="primary" onclick="profileInfo()">Save profile</button><button class="closebtn" onclick="closeProfile()">Close</button></div>
- <p class="notice">This preview form does not save information yet. Avoid adding private contact details.</p>
-</div></div>
-<script>
-function likePost(b){b.textContent=b.textContent.includes('Liked')?'♡  Like':'♥  Liked'}
-function commentInfo(){alert('Comments will be enabled after the database is connected.')}
-function shareInfo(){alert('Sharing will be enabled in a later version.')}
-function connectInfo(){alert('Student connections will be enabled after sign-in and database setup.')}
-function showLoginInfo(){
-  window.dispatchEvent(new Event("csu-google-login"));
-}
-function publish(){const t=document.getElementById('postText');if(!t.value.trim()){alert('Please write something first.');return}alert('The post composer is a preview. Publishing will be enabled after database setup.');}
-function openProfile(){document.getElementById('profileModal').style.display='flex'}
-function closeProfile(){document.getElementById('profileModal').style.display='none'}
-function profileInfo(){alert('Profile saving will be enabled after Google sign-in and database setup.');}
-function selectCampus(b){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
-</script>
+
+<footer>CSU Connection · Central Sanskrit University</footer>
+<div id="message"></div>
+
+<!-- Profile dialog -->
+<div id="profileDialog" class="hidden" style="position:fixed;inset:0;background:#071226bb;z-index:10;overflow:auto;padding:20px">
+  <div class="panel" style="max-width:520px;margin:20px auto">
+    <h2 class="section-title">विद्यार्थी प्रोफाइल</h2>
+    <form id="profileForm">
+      <label>पूरा नाम *</label>
+      <input id="fullName" maxlength="70" required placeholder="अपना नाम लिखें">
+
+      <label>Campus *</label>
+      <select id="campus" required>
+        <option value="">अपना कैंपस चुनें</option>
+        <option>Ganganath Jha Campus, Prayagraj</option>
+        <option>Shri Ranbir Campus, Jammu</option>
+        <option>Shri Sadashiv Campus, Puri</option>
+        <option>Guruvayoor Campus, Thrissur</option>
+        <option>Jaipur Campus, Jaipur</option>
+        <option>Lucknow Campus, Lucknow</option>
+        <option>Rajiv Gandhi Campus, Sringeri</option>
+        <option>Vedvyas Campus, Balahar</option>
+        <option>Bhopal Campus, Bhopal</option>
+        <option>Nashik Campus, Nashik</option>
+        <option>Ekalavya Campus, Agartala</option>
+        <option>Shri Raghunath Kirti Campus, Devprayag</option>
+      </select>
+
+      <label>अपने बारे में (वैकल्पिक)</label>
+      <textarea id="bio" maxlength="300" placeholder="अपने बारे में कुछ लिखें"></textarea>
+
+      <label>Profile Photo (वैकल्पिक, अधिकतम 5 MB)</label>
+      <input id="profilePhoto" type="file" accept="image/*">
+
+      <label>Relationship Status</label>
+      <select id="relationship">
+        <option>Prefer not to say</option>
+        <option>Single</option>
+        <option>Committed</option>
+      </select>
+
+      <label style="display:flex;gap:9px;align-items:center;font-weight:400">
+        <input type="checkbox" id="statusPublic" style="width:auto">
+        Relationship Status सार्वजनिक दिखाएँ
+      </label>
+      <p class="small">यह विकल्प डिफ़ॉल्ट रूप से बंद रहेगा। बंद रहने पर आपका Relationship Status निजी रहेगा।</p>
+
+      <div class="row" style="margin-top:18px">
+        <button type="submit" class="primary" id="saveProfileBtn">प्रोफाइल सेव करें</button>
+        <button type="button" class="secondary" id="closeProfileBtn">बंद करें</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, collection, addDoc,
+  query, orderBy, onSnapshot, serverTimestamp, deleteDoc
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import {
+  getStorage, ref, uploadBytes, getDownloadURL
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-storage.js";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyALX5knnL6LyaFEfi6VDGIuCy1euvnxpMg",
+  apiKey: "AIzaSyALX5knnL6yaFEfi6VDGIuCy1euvnxpMg",
   authDomain: "csu-connection.firebaseapp.com",
   projectId: "csu-connection",
   storageBucket: "csu-connection.firebasestorage.app",
   messagingSenderId: "943083303478",
   appId: "1:943083303478:web:70783ae3a4946073b8de97"
 };
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const storage = getStorage(app);
 const provider = new GoogleAuthProvider();
 
-window.addEventListener("csu-google-login", async () => {
+let currentUser = null;
+let myPrivateProfile = null;
+let unsubscribeFeed = null;
+let unsubscribeDirectory = null;
+
+const $ = id => document.getElementById(id);
+
+function notify(message) {
+  const box = $("message");
+  box.textContent = message;
+  box.style.display = "block";
+  setTimeout(() => box.style.display = "none", 3500);
+}
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
+
+function showProfileDialog() {
+  if (!currentUser) return notify("पहले Google Login करें।");
+  if (myPrivateProfile) {
+    $("fullName").value = myPrivateProfile.fullName || "";
+    $("campus").value = myPrivateProfile.campus || "";
+    $("bio").value = myPrivateProfile.bio || "";
+    $("relationship").value = myPrivateProfile.relationshipStatus || "Prefer not to say";
+    $("statusPublic").checked = myPrivateProfile.relationshipVisibility === "public";
+  } else {
+    $("profileForm").reset();
+    $("relationship").value = "Prefer not to say";
+    $("statusPublic").checked = false;
+  }
+  $("profileDialog").classList.remove("hidden");
+}
+
+function closeProfileDialog() {
+  $("profileDialog").classList.add("hidden");
+}
+
+async function uploadImage(file, folder) {
+  if (!file) return null;
+  if (!file.type.startsWith("image/")) throw new Error("कृपया image file चुनें।");
+  if (file.size > 5 * 1024 * 1024) throw new Error("फोटो 5 MB से छोटी होनी चाहिए।");
+  const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const fileRef = ref(storage, `${folder}/${currentUser.uid}/${Date.now()}_${cleanName}`);
+  await uploadBytes(fileRef, file, { contentType: file.type });
+  return await getDownloadURL(fileRef);
+}
+
+$("loginBtn").addEventListener("click", async () => {
   try {
-    const result = await signInWithPopup(auth, provider);
-    alert("Welcome to CSU Connection, " + result.user.displayName);
+    if (currentUser) {
+      await signOut(auth);
+    } else {
+      await signInWithPopup(auth, provider);
+    }
   } catch (error) {
-    alert("Login failed: " + error.message);
+    notify(error.message || "Login में समस्या आई।");
   }
 });
 
-onAuthStateChanged(auth, (user) => {
-  const button = document.querySelector(".login-btn");
+$("createProfileBtn").addEventListener("click", showProfileDialog);
+$("editProfileBtn").addEventListener("click", showProfileDialog);
+$("closeProfileBtn").addEventListener("click", closeProfileDialog);
 
-  if (button) {
-    button.textContent = user ? "Sign out" : "Sign in";
-    button.onclick = user
-      ? () => signOut(auth)
-      : window.showLoginInfo;
+$("profileForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentUser) return notify("पहले Login करें।");
+
+  const fullName = $("fullName").value.trim();
+  const campus = $("campus").value;
+  if (!fullName || !campus) return notify("नाम और कैंपस भरना ज़रूरी है।");
+
+  const saveButton = $("saveProfileBtn");
+  saveButton.disabled = true;
+  saveButton.textContent = "सेव हो रहा है...";
+
+  try {
+    let photoURL = myPrivateProfile?.photoURL || currentUser.photoURL || "";
+    const photoFile = $("profilePhoto").files[0];
+    if (photoFile) photoURL = await uploadImage(photoFile, "profilePhotos");
+
+    const relationshipStatus = $("relationship").value;
+    const relationshipVisibility = $("statusPublic").checked ? "public" : "private";
+
+    const privateData = {
+      uid: currentUser.uid,
+      email: currentUser.email || "",
+      fullName,
+      campus,
+      bio: $("bio").value.trim(),
+      photoURL,
+      relationshipStatus,
+      relationshipVisibility,
+      updatedAt: serverTimestamp()
+    };
+
+    // Private profile is saved first.
+    await setDoc(doc(db, "usersPrivate", currentUser.uid), privateData);
+
+    const publicData = {
+      uid: currentUser.uid,
+      fullName,
+      campus,
+      bio: privateData.bio,
+      photoURL,
+      updatedAt: serverTimestamp()
+    };
+
+    if (relationshipVisibility === "public") {
+      publicData.relationshipStatus = relationshipStatus;
+    }
+
+    // Private relationship status is never copied to the public profile.
+    await setDoc(doc(db, "publicProfiles", currentUser.uid), publicData);
+
+    myPrivateProfile = privateData;
+    closeProfileDialog();
+    updateMyProfile();
+    updateComposer();
+    notify("आपकी प्रोफाइल सेव हो गई है।");
+  } catch (error) {
+    console.error(error);
+    notify(error.message || "प्रोफाइल सेव नहीं हुई। Firebase Rules जाँचें।");
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "प्रोफाइल सेव करें";
   }
 });
-console.log("CSU Connection Firebase initialized.");
+
+function updateMyProfile() {
+  const profile = $("myProfile");
+  if (!currentUser) {
+    profile.innerHTML = '<p class="small">प्रोफाइल देखने के लिए Google Login करें।</p>';
+    $("editProfileBtn").classList.add("hidden");
+    return;
+  }
+  if (!myPrivateProfile) {
+    profile.innerHTML = '<p class="small">आपकी प्रोफाइल अभी नहीं बनी है।</p>';
+    $("editProfileBtn").classList.add("hidden");
+    return;
+  }
+  const p = myPrivateProfile;
+  profile.innerHTML = `
+    <div class="post-head">
+      <img class="avatar" src="${safe(p.photoURL || "https://placehold.co/100x100?text=CSU")}" alt="">
+      <div><div class="post-name">${safe(p.fullName)}</div><div class="post-meta">${safe(p.campus)}</div></div>
+    </div>
+    <p class="small">${safe(p.bio || "")}</p>
+    <p class="small">Relationship Status: ${safe(p.relationshipStatus || "Prefer not to say")} · ${p.relationshipVisibility === "public" ? "Public" : "Private"}</p>`;
+  $("editProfileBtn").classList.remove("hidden");
+}
+
+function updateComposer() {
+  const canPost = !!currentUser && !!myPrivateProfile;
+  $("composer").classList.toggle("hidden", !canPost);
+  $("profileNotice").classList.toggle("hidden", canPost);
+}
+
+$("publishBtn").addEventListener("click", async () => {
+  if (!currentUser) return notify("पहले Google Login करें।");
+  if (!myPrivateProfile) return notify("पहले अपनी प्रोफाइल बनाएँ।");
+
+  const text = $("postText").value.trim();
+  const photo = $("postPhoto").files[0];
+  if (!text && !photo) return notify("पोस्ट में कुछ लिखें या फोटो चुनें।");
+
+  const button = $("publishBtn");
+  button.disabled = true;
+  button.textContent = "प्रकाशित हो रही है...";
+
+  try {
+    let imageURL = "";
+    if (photo) imageURL = await uploadImage(photo, "postPhotos");
+
+    await addDoc(collection(db, "posts"), {
+      uid: currentUser.uid,
+      authorName: myPrivateProfile.fullName,
+      authorPhoto: myPrivateProfile.photoURL || "",
+      campus: myPrivateProfile.campus,
+      text,
+      imageURL,
+      createdAt: serverTimestamp()
+    });
+
+    $("postText").value = "";
+    $("postPhoto").value = "";
+    notify("आपकी पोस्ट प्रकाशित हो गई है।");
+  } catch (error) {
+    console.error(error);
+    notify(error.message || "पोस्ट प्रकाशित नहीं हुई।");
+  } finally {
+    button.disabled = false;
+    button.textContent = "पोस्ट प्रकाशित करें";
+  }
+});
+
+function renderFeed(snapshot) {
+  const feed = $("feed");
+  feed.innerHTML = "";
+
+  if (snapshot.empty) {
+    feed.innerHTML = '<div class="empty">अभी कोई पोस्ट नहीं है। पहली पोस्ट आप कर सकते हैं।</div>';
+    return;
+  }
+
+  snapshot.forEach(item => {
+    const p = item.data();
+    const article = document.createElement("article");
+    article.className = "post";
+
+    const date = p.createdAt?.toDate ? p.createdAt.toDate().toLocaleString("hi-IN") : "अभी-अभी";
+    article.innerHTML = `
+      <div class="post-head">
+        <img class="avatar" src="${safe(p.authorPhoto || "https://placehold.co/100x100?text=CSU")}" alt="">
+        <div>
+          <div class="post-name">${safe(p.authorName || "CSU Student")}</div>
+          <div class="post-meta">${safe(date)}</div>
+          <span class="campus-tag">${safe(p.campus || "")}</span>
+        </div>
+      </div>
+      ${p.text ? `<div class="post-text">${safe(p.text)}</div>` : ""}
+      ${p.imageURL ? `<img class="post-image" src="${safe(p.imageURL)}" alt="Post image" loading="lazy">` : ""}
+      <div class="post-actions"></div>`;
+
+    if (currentUser && p.uid === currentUser.uid) {
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "danger";
+      deleteButton.textContent = "अपनी पोस्ट हटाएँ";
+      deleteButton.addEventListener("click", async () => {
+        if (!confirm("क्या आप यह पोस्ट हटाना चाहते हैं?")) return;
+        try {
+          await deleteDoc(doc(db, "posts", item.id));
+          notify("पोस्ट हटा दी गई।");
+        } catch (error) {
+          notify(error.message || "पोस्ट नहीं हट सकी।");
+        }
+      });
+      article.querySelector(".post-actions").append(deleteButton);
+    }
+
+    feed.append(article);
+  });
+}
+
+function startFeed() {
+  if (unsubscribeFeed) unsubscribeFeed();
+  const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+  unsubscribeFeed = onSnapshot(q, renderFeed, error => {
+    console.error(error);
+    $("feed").innerHTML = '<div class="empty">पोस्ट लोड नहीं हो सकीं। Firestore Rules जाँचें।</div>';
+  });
+}
+
+function startDirectory() {
+  if (unsubscribeDirectory) unsubscribeDirectory();
+  unsubscribeDirectory = onSnapshot(collection(db, "publicProfiles"), snapshot => {
+    const box = $("directory");
+    box.innerHTML = "";
+    if (snapshot.empty) {
+      box.innerHTML = '<div class="empty">अभी कोई सार्वजनिक प्रोफाइल नहीं है।</div>';
+      return;
+    }
+    snapshot.forEach(item => {
+      const p = item.data();
+      const card = document.createElement("div");
+      card.className = "profile-card";
+      card.innerHTML = `
+        <img src="${safe(p.photoURL || "https://placehold.co/100x100?text=CSU")}" alt="">
+        <div>
+          <strong>${safe(p.fullName || "Student")}</strong>
+          <p>${safe(p.campus || "")}</p>
+          ${p.relationshipStatus ? `<div class="status">Relationship: ${safe(p.relationshipStatus)}</div>` : ""}
+        </div>`;
+      box.append(card);
+    });
+  }, error => {
+    console.error(error);
+    $("directory").innerHTML = '<div class="empty">प्रोफाइल लोड नहीं हो सकीं।</div>';
+  });
+}
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  $("loginBtn").textContent = user ? "Logout" : "Google Login";
+  $("userLabel").textContent = user ? (user.displayName || "Logged in") : "";
+  myPrivateProfile = null;
+
+  if (user) {
+    try {
+      const snap = await getDoc(doc(db, "usersPrivate", user.uid));
+      if (snap.exists()) myPrivateProfile = snap.data();
+    } catch (error) {
+      console.error(error);
+      notify("प्रोफाइल पढ़ने में समस्या आई। Firestore Rules जाँचें।");
+    }
+  }
+
+  updateMyProfile();
+  updateComposer();
+  startFeed();
+  startDirectory();
+});
+
+startFeed();
+startDirectory();
 </script>
 </body>
 </html>
